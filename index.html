@@ -9,19 +9,15 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body>
 
-<!-- SCENE 0: OPENING SCREEN - UPGRADE MEWAH & PROFESIONAL -->
+<!-- SCENE 0: OPENING SCREEN -->
 <div id="scene-opening" class="modal-overlay" style="z-index: 9999; background: linear-gradient(135deg, #0f3460 0%, #1a5c7a 50%, #1F6B3A 100%);">
     <div class="card" style="max-width: 700px; text-align: center; padding: 60px 50px; border: none; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); width: 100%;">
-        
         <!-- ILUSTRASI SVG MEWAH (KAPAL & JANGKAR) -->
         <div style="margin-bottom: 30px;">
             <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                <!-- Kapal Mewah -->
                 <g transform="translate(10, 20)">
                     <path d="M10 60 L20 40 L70 40 L80 60 Z" fill="#2F80ED" stroke="#1a5c7a" stroke-width="2"/>
                     <rect x="25" y="25" width="40" height="15" fill="white" stroke="#2F80ED" stroke-width="2" rx="3"/>
@@ -30,8 +26,6 @@
                     <rect x="54" y="30" width="8" height="8" fill="#EAF4FF"/>
                     <path d="M5 60 Q45 70 85 60" fill="none" stroke="#2F80ED" stroke-width="3" stroke-linecap="round"/>
                 </g>
-                
-                <!-- Jangkar Elegan (Pengganti Paku Besi) -->
                 <g transform="translate(75, 30) scale(0.8)">
                     <circle cx="20" cy="10" r="5" fill="#5D4037" stroke="#3E2723" stroke-width="2"/>
                     <line x1="20" y1="15" x2="20" y2="60" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
@@ -55,7 +49,7 @@
         </div>
 
         <!-- TOMBOL MULAI EKSPLORASI -->
-        <button class="btn btn-green" style="font-size: 18px; padding: 18px 50px; border-radius: 12px; box-shadow: 0 8px 25px rgba(31, 107, 58, 0.4);" onclick="mulaiEksplorasi()">
+        <button class="btn btn-green" onclick="mulaiEksplorasi()" style="font-size: 18px; padding: 18px 50px; border-radius: 12px; box-shadow: 0 8px 25px rgba(31, 107, 58, 0.4);">
             Mulai Eksplorasi <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
         </button>
 
@@ -80,13 +74,13 @@
         <small>Gaya Apung dalam Kehidupan</small>
     </div>
     <div style="display: flex; gap: 10px; align-items: center;">
-        <button id="btn-sfx" class="btn" style="background: rgba(255,255,255,0.2); font-size: 13px; padding: 8px 12px;" onclick="toggleSFX()">
+        <button id="btn-sfx" class="btn" onclick="toggleSFX()" style="background: rgba(255,255,255,0.2); font-size: 13px; padding: 8px 12px;">
             <i class="fa-solid fa-volume-high"></i> SFX
         </button>
-        <button id="btn-bgm" class="btn" style="background: rgba(255,255,255,0.2); font-size: 13px; padding: 8px 12px;" onclick="toggleBGM()">
+        <button id="btn-bgm" class="btn" onclick="toggleBGM()" style="background: rgba(255,255,255,0.2); font-size: 13px; padding: 8px 12px;">
             <i class="fa-solid fa-music"></i> BGM
         </button>
-        <button class="btn" style="background: rgba(255,255,255,0.2); font-size: 14px;" onclick="showScene('pengaturan')">
+        <button class="btn" onclick="showScene('pengaturan')" style="background: rgba(255,255,255,0.2); font-size: 14px;">
             <i class="fa-solid fa-gear"></i> Pengaturan
         </button>
     </div>
@@ -197,7 +191,8 @@
             <div class="card-item" onclick="showScene('eksperimen')"><div style="font-size: 45px; margin-bottom: 10px;"><i class="fa-solid fa-flask-vial" style="color: var(--primary-green);"></i></div><h3 style="color: var(--primary-green); margin-bottom: 8px;">02 — Eksperimen</h3><p style="font-size: 14px; color: var(--text-light);">Ubah variabel dan amati perubahan gaya.</p></div>
             <div class="card-item" onclick="showScene('aktivitas')"><div style="font-size: 45px; margin-bottom: 10px;"><i class="fa-solid fa-trophy" style="color: var(--primary-green);"></i></div><h3 style="color: var(--primary-green); margin-bottom: 8px;">03 — Tantang Dirimu</h3><p style="font-size: 14px; color: var(--text-light);">Selesaikan tantangan Boss Level.</p></div>
         </div>
-        <button class="btn btn-green" style="margin-top: 35px; font-size: 17px; padding: 15px 40px;" onclick="showScene('eksperimen')">Mulai Eksplorasi <i class="fa-solid fa-arrow-right"></i></button>
+        <button class="btn btn-green" onclick="showScene('eksperimen')" style="margin-top: 35px; font-size: 17px; padding: 15px 40px;">Mulai Eksplorasi <i class="fa-solid fa-arrow-right"></i></button>
+        
         <!-- FOOTER IDENTITAS DEVELOPER (DIPINDAH KE BERANDA) -->
         <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); color: var(--text-light); font-size: 12px;">
             <p style="margin-bottom: 8px; font-weight: 600; color: var(--primary-green);">Laboratorium Virtual Hukum Archimedes</p>
@@ -212,7 +207,7 @@
     </div>
 </div>
 
-<!-- SCENE 3: EKSPERIMEN (STRUKTUR FINAL FIX) -->
+<!-- SCENE 3: EKSPERIMEN -->
 <div id="eksperimen" class="scene">
     <div class="experiment-layout">
         
@@ -222,10 +217,10 @@
             
             <h4 style="margin-top: 10px; margin-bottom: 10px; font-size: 15px;">1. Pilih Benda</h4>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px;">
-                <button class="btn" style="font-size: 12px; padding: 10px 8px;" onclick="pilihBenda('kayu')">Kayu (0,60)</button>
-                <button class="btn" style="font-size: 12px; padding: 10px 8px; background: #eee; color: #333;" onclick="pilihBenda('aluminium')">Aluminium (2,70)</button>
-                <button class="btn" style="font-size: 12px; padding: 10px 8px; background: #eee; color: #333;" onclick="pilihBenda('besi')">Besi (7,87)</button>
-                <button class="btn" style="font-size: 12px; padding: 10px 8px; background: #eee; color: #333;" onclick="pilihBenda('custom')">Custom</button>
+                <button class="btn" onclick="pilihBenda('kayu')" style="font-size: 12px; padding: 10px 8px;">Kayu (0,60)</button>
+                <button class="btn" onclick="pilihBenda('aluminium')" style="font-size: 12px; padding: 10px 8px; background: #eee; color: #333;">Aluminium (2,70)</button>
+                <button class="btn" onclick="pilihBenda('besi')" style="font-size: 12px; padding: 10px 8px; background: #eee; color: #333;">Besi (7,87)</button>
+                <button class="btn" onclick="pilihBenda('custom')" style="font-size: 12px; padding: 10px 8px; background: #eee; color: #333;">Custom</button>
             </div>
 
             <h4 style="margin-bottom: 5px; font-size: 15px;">2. Massa Benda</h4>
@@ -244,23 +239,21 @@
 
             <h4 style="margin-top: 20px; margin-bottom: 5px; font-size: 15px;">4. Pilih Fluida</h4>
             <select id="pilihanFluida" onchange="hitungMassaJenis()" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; margin-top: 5px;">
-                <option value="1.00">Air (ρ = 1,00 g/cm³)</option>
-                <option value="0.80">Minyak (ρ = 0,80 g/cm³)</option>
-                <option value="1.26">Gliserin (ρ = 1,26 g/cm³)</option>
+                <option value="1.00">Air (ρ = 1,00 kg/L)</option>
+                <option value="0.80">Minyak (ρ = 0,80 kg/L)</option>
+                <option value="1.26">Gliserin (ρ = 1,26 kg/L)</option>
             </select>
 
             <h4 style="margin-top: 20px; margin-bottom: 10px; font-size: 15px;">5. Opsi Visualisasi</h4>
-            <div style="font-size: 13px; line-height: 1.8;">
-                <label><input type="checkbox" checked> Tampilkan gaya</label><br>
-                <label><input type="checkbox" checked> Tampilkan vektor gaya</label><br>
-                <label><input type="checkbox" checked> Tampilkan nilai numerik</label><br>
-                <label><input type="checkbox"> Tampilkan volume fluida</label>
-            </div>
+<div style="font-size: 13px; line-height: 1.8;">
+    <label><input type="checkbox" id="optShowVector" checked onchange="updateVisualOptions()"> Tampilkan vektor gaya</label><br>
+    <label><input type="checkbox" id="optShowNumeric" checked onchange="updateVisualOptions()"> Tampilkan nilai numerik</label>
+</div>
 
             <div style="margin-top: 25px; display: flex; gap: 10px;">
                 <button id="btnMulai" class="btn btn-green" style="flex: 1; font-size: 14px;"><i class="fa-solid fa-play"></i> Mulai</button>
                 <button id="btnJeda" class="btn" style="flex: 1; font-size: 14px; background: #f39c12; color: white;"><i class="fa-solid fa-pause"></i> Jeda</button>
-                <button id="btnReset" class="btn btn-gray" style="flex: 1; font-size: 14px;" onclick="resetSimulasi()"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+                <button id="btnReset" class="btn btn-gray" onclick="resetSimulasi()" style="flex: 1; font-size: 14px;"><i class="fa-solid fa-rotate-right"></i> Reset</button>
             </div>
         </div> 
         <!-- AKHIR PANEL KIRI -->
@@ -318,8 +311,8 @@
                     <p id="penjelasanStatus" style="font-size: 12px; color: var(--text-light);">Gaya apung sama dengan gaya berat sehingga benda seimbang.</p>
                 </div>
 
-                <button class="btn" style="width: 100%; margin-top: 10px; background: var(--primary-blue);" onclick="tampilkanMengapa()"><i class="fa-solid fa-lightbulb"></i> Mengapa?</button>
-                <button class="btn btn-green" style="width: 100%; margin-top: 10px;" onclick="tambahKeTabel()"><i class="fa-solid fa-plus"></i> Tambah ke Tabel Data</button>
+                <button class="btn" onclick="tampilkanMengapa()" style="width: 100%; margin-top: 10px; background: var(--primary-blue);"><i class="fa-solid fa-lightbulb"></i> Mengapa?</button>
+                <button class="btn btn-green" onclick="tambahKeTabel()" style="width: 100%; margin-top: 10px;"><i class="fa-solid fa-plus"></i> Tambah ke Tabel Data</button>
             </div>
         </div>
         <!-- AKHIR PANEL KANAN -->
@@ -327,16 +320,16 @@
     </div>
 </div>
 
-<!-- SCENE: GRAFIK & DATA (STRUKTUR FINAL: IDENTITAS DI ATAS, ANALISIS DI BAWAH GRAFIK) -->
+<!-- SCENE: GRAFIK & DATA -->
 <div id="grafik" class="scene">
     
-    <!-- BAGIAN 1: TABEL DATA + IDENTITAS PRAKTIKAN (DI ATAS) -->
+    <!-- BAGIAN 1: TABEL DATA + IDENTITAS PRAKTIKAN -->
     <div class="card" style="margin-bottom: 25px;">
         <h2 style="color: var(--primary-green); margin-bottom: 15px; font-size: 22px;">
             <i class="fa-solid fa-table"></i> Data Hasil Eksperimen
         </h2>
         
-        <!-- FORM IDENTITAS PRAKTIKAN SAJA -->
+        <!-- FORM IDENTITAS PRAKTIKAN -->
         <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid var(--primary-green);">
             <h3 style="color: var(--primary-green); margin-bottom: 15px; font-size: 16px;">
                 <i class="fa-solid fa-user-pen"></i> Identitas Praktikan
@@ -344,15 +337,15 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
                 <div>
                     <label style="font-size: 13px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 5px;">Nama Lengkap</label>
-                    <input type="text" id="inputNama" placeholder="Masukkan nama lengkap" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Inter', sans-serif;">
+                    <input type="text" id="inputNama" placeholder="Masukkan nama lengkap" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
                 </div>
                 <div>
                     <label style="font-size: 13px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 5px;">NIM / No. Absen</label>
-                    <input type="text" id="inputNim" placeholder="Contoh: 0611128..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Inter', sans-serif;">
+                    <input type="text" id="inputNim" placeholder="Contoh: 0611128..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
                 </div>
                 <div>
                     <label style="font-size: 13px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 5px;">Kelas / Kelompok</label>
-                    <input type="text" id="inputKelas" placeholder="Contoh: Fisika A - Kel 3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Inter', sans-serif;">
+                    <input type="text" id="inputKelas" placeholder="Contoh: Fisika A - Kel 3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
                 </div>
             </div>
         </div>
@@ -394,67 +387,57 @@
         </div>
     </div>
 
-    <!-- BAGIAN 2: GRAFIK HUBUNGAN FA VS VOLUME (DI TENGAH) -->
+    <!-- BAGIAN 2: GRAFIK -->
     <div class="card" style="margin-bottom: 25px;">
         <h2 style="color: var(--primary-green); margin-bottom: 15px; font-size: 22px;">
             <i class="fa-solid fa-chart-line"></i> Hubungan Gaya Apung dan Volume Tercelup
         </h2>
-        
-        <!-- Canvas Grafik -->
         <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px;">
             <canvas id="grafikArchimedes" style="max-height: 400px;"></canvas>
         </div>
-        
-        <!-- Kesimpulan Otomatis -->
-        <div id="kesimpulanGrafik" class="card" style="background: var(--info-blue); border-left: 4px solid var(--primary-blue); display: none; margin-top: 0;">
+        <div id="kesimpulanGrafik" class="card" style="background: var(--info-blue); border-left: 4px solid var(--primary-blue); display: none;">
             <h3 style="color: var(--primary-blue); margin-bottom: 10px; font-size: 16px;">💡 Kesimpulan dari Grafik</h3>
             <p id="isiKesimpulanGrafik" style="font-size: 14px; line-height: 1.7;">Kesimpulan akan muncul setelah kamu menambahkan minimal 3 data.</p>
         </div>
     </div>
 
-    <!-- BAGIAN 3: ANALISIS DATA TERSTRUKTUR (DI BAWAH GRAFIK) -->
+    <!-- BAGIAN 3: ANALISIS DATA -->
     <div class="card">
         <h2 style="color: var(--primary-green); margin-bottom: 15px; font-size: 22px;">
             <i class="fa-solid fa-pen-to-square"></i> Analisis Data & Jawaban Pertanyaan
         </h2>
         
         <div style="margin-top: 20px;">
-            <label style="font-size: 14px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 8px;">
-                1. Observasi Hubungan Fa vs Volume Tercelup
-            </label>
+            <label style="font-size: 14px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 8px;">1. Observasi Hubungan Fa vs Volume Tercelup</label>
             <textarea id="inputObservasi" rows="3" placeholder="Berdasarkan tabel dan grafik di atas, bagaimana hubungan antara Volume Tercelup dengan Gaya Apung? Jelaskan!" 
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Inter', sans-serif; resize: vertical; line-height: 1.6;"></textarea>
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; line-height: 1.6;"></textarea>
         </div>
 
         <div style="margin-top: 15px;">
-            <label style="font-size: 14px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 8px;">
-                2. Verifikasi Rumus & Error Analysis
-            </label>
-            <textarea id="inputVerifikasi" rows="3" placeholder="Pilih satu baris data. Hitung Fa teoritis (Fa = ρf × g × Vterdesak). Apakah sama dengan data eksperimen? Jika beda, mengapa?" 
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Inter', sans-serif; resize: vertical; line-height: 1.6;"></textarea>
+            <label style="font-size: 14px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 8px;">2. Verifikasi Rumus & Error Analysis</label>
+            <textarea id="inputVerifikasi" rows="3" placeholder="Pilih satu baris data. Hitung Fa teoritis. Apakah sama dengan data eksperimen? Jika beda, mengapa?" 
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; line-height: 1.6;"></textarea>
         </div>
 
         <div style="margin-top: 15px;">
-            <label style="font-size: 14px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 8px;">
-                3. Kesimpulan Hukum Archimedes
-            </label>
+            <label style="font-size: 14px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 8px;">3. Kesimpulan Hukum Archimedes</label>
             <textarea id="inputKesimpulan" rows="3" placeholder="Tuliskan kesimpulanmu mengenai Hukum Archimedes berdasarkan percobaan ini!" 
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Inter', sans-serif; resize: vertical; line-height: 1.6;"></textarea>
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; line-height: 1.6;"></textarea>
         </div>
-    <!-- TOMBOL EXPORT FINAL (DI PALING BAWAH SETELAH ANALISIS) -->
-<div style="margin-top: 30px; text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color);">
-    <p style="font-size: 14px; color: var(--text-light); margin-bottom: 15px;">
-        Pastikan semua data dan analisis sudah lengkap sebelum mengunduh laporan.
-    </p>
-    <button class="btn" onclick="exportPDF()" style="font-size: 16px; padding: 15px 40px; background: #D32F2F; color: white; border-radius: 12px; box-shadow: 0 8px 25px rgba(211, 47, 47, 0.3);">
-        <i class="fa-solid fa-file-pdf" style="margin-right: 8px;"></i> Unduh Laporan Lengkap (PDF)
-    </button>
-</div>
+        
+        <!-- TOMBOL EXPORT FINAL -->
+        <div style="margin-top: 30px; text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color);">
+            <p style="font-size: 14px; color: var(--text-light); margin-bottom: 15px;">
+                Pastikan semua data dan analisis sudah lengkap sebelum mengunduh laporan.
+            </p>
+            <button class="btn" onclick="exportPDF()" style="font-size: 16px; padding: 15px 40px; background: #D32F2F; color: white; border-radius: 12px; box-shadow: 0 8px 25px rgba(211, 47, 47, 0.3);">
+                <i class="fa-solid fa-file-pdf" style="margin-right: 8px;"></i> Unduh Laporan Lengkap (PDF)
+            </button>
+        </div>
     </div>
-
 </div>
 
-<!-- SCENE: AKTIVITAS (BOSS LEVEL) - STRUKTUR FINAL -->
+<!-- SCENE: AKTIVITAS (BOSS LEVEL) -->
 <div id="aktivitas" class="scene">
     
     <!-- 1. HEADER JUDUL UTAMA (DI ATAS SEKARANG) -->
@@ -468,7 +451,7 @@
         </div>
     </div>
 
-        <!-- 3. PETUNJUK UMUM (DIPINDAH KE BAWAH SEKARANG) -->
+    <!-- 3. PETUNJUK UMUM (DIPINDAH KE BAWAH SEKARANG) -->
     <div class="card" style="margin-top: 25px; border-left: 4px solid var(--primary-blue); background: linear-gradient(to right, #EAF4FF, #ffffff);">
         <h3 style="color: var(--primary-blue); margin-bottom: 10px; font-size: 18px;">
             <i class="fa-solid fa-circle-info"></i> Petunjuk Umum Boss Level
@@ -487,8 +470,6 @@
     <!-- 2. CONTAINER DAFTAR TANTANGAN (DIISI OLEH JS) -->
     <div id="bossLevelContainer" style="margin-top: 20px;"></div>
 
-
-
     <!-- 4. FOOTER IDENTITAS DEVELOPER -->
     <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid var(--border-color); color: var(--text-light); font-size: 12px;">
         <p style="margin-bottom: 5px; font-weight: 600; color: var(--primary-green);">Laboratorium Virtual Hukum Archimedes</p>
@@ -500,7 +481,6 @@
         </p>
         <p style="margin-top: 5px;">Universitas Sriwijaya (UNSRI) — Program Studi Pendidikan Fisika — 2026</p>
     </div>
-
 </div>
 
 <!-- SCENE: EVALUASI -->
@@ -512,7 +492,7 @@
         <p id="progressText" style="text-align: center; color: var(--text-light); font-size: 13px; margin-bottom: 20px;">Soal terjawab: 0 / 10</p>
         <div id="quizContainer"></div>
         <div style="text-align: center; margin-top: 30px;">
-            <button id="btnSubmitQuiz" class="btn btn-green" style="font-size: 16px; padding: 14px 40px;" onclick="submitQuiz()"><i class="fa-solid fa-paper-plane"></i> Cek Jawaban Saya</button>
+            <button id="btnSubmitQuiz" class="btn btn-green" onclick="submitQuiz()" style="font-size: 16px; padding: 14px 40px;"><i class="fa-solid fa-paper-plane"></i> Cek Jawaban Saya</button>
         </div>
     </div>
     <div id="hasilEvaluasi" class="card" style="display: none; margin-top: 20px;">
@@ -525,8 +505,8 @@
         <h3 style="color: var(--primary-green); margin-bottom: 15px;"><i class="fa-solid fa-chart-pie"></i> Analisis Kompetensi</h3>
         <div id="analisisKompetensi" style="display: grid; gap: 10px; margin-bottom: 20px;"></div>
         <div style="display: flex; gap: 10px; margin-top: 25px; flex-wrap: wrap;">
-            <button class="btn" style="flex: 1; min-width: 200px;" onclick="ulangiEvaluasi()"><i class="fa-solid fa-rotate-right"></i> Ulangi Evaluasi</button>
-            <button class="btn btn-green" style="flex: 1; min-width: 200px;" onclick="showScene('eksperimen')"><i class="fa-solid fa-flask-vial"></i> Kembali ke Eksperimen</button>
+            <button class="btn" onclick="ulangiEvaluasi()" style="flex: 1; min-width: 200px;"><i class="fa-solid fa-rotate-right"></i> Ulangi Evaluasi</button>
+            <button class="btn btn-green" onclick="showScene('eksperimen')" style="flex: 1; min-width: 200px;"><i class="fa-solid fa-flask-vial"></i> Kembali ke Eksperimen</button>
         </div>
     </div>
 </div>
@@ -540,11 +520,11 @@
             <div style="display: grid; gap: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-light); border-radius: 8px;">
                     <div><strong>Sound Effects (SFX)</strong><p style="font-size: 12px; color: var(--text-light); margin:0;">Suara klik & interaksi</p></div>
-                    <button id="btn-sfx-setting" class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="toggleSFX()"><i class="fa-solid fa-volume-high"></i> ON</button>
+                    <button id="btn-sfx-setting" class="btn" onclick="toggleSFX()" style="font-size: 12px; padding: 6px 12px;"><i class="fa-solid fa-volume-high"></i> ON</button>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-light); border-radius: 8px;">
                     <div><strong>Background Music (BGM)</strong><p style="font-size: 12px; color: var(--text-light); margin:0;">Musik latar eksperimen</p></div>
-                    <button id="btn-bgm-setting" class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="toggleBGM()"><i class="fa-solid fa-music"></i> OFF</button>
+                    <button id="btn-bgm-setting" class="btn" onclick="toggleBGM()" style="font-size: 12px; padding: 6px 12px;"><i class="fa-solid fa-music"></i> OFF</button>
                 </div>
             </div>
         </div>
@@ -553,9 +533,9 @@
             <div style="padding: 12px; background: var(--bg-light); border-radius: 8px; margin-bottom: 10px;">
                 <strong style="display:block; margin-bottom:8px;">Ukuran Teks</strong>
                 <div style="display: flex; gap: 8px;">
-                    <button class="btn" id="btn-text-normal" style="flex:1; font-size:12px; padding:8px;" onclick="setUkuranTeks('normal')">Normal</button>
-                    <button class="btn" id="btn-text-besar" style="flex:1; font-size:12px; padding:8px; background:#6c757d;" onclick="setUkuranTeks('besar')">Besar</button>
-                    <button class="btn" id="btn-text-sangat-besar" style="flex:1; font-size:12px; padding:8px; background:#6c757d;" onclick="setUkuranTeks('sangat-besar')">Sangat Besar</button>
+                    <button class="btn" id="btn-text-normal" onclick="setUkuranTeks('normal')" style="flex:1; font-size:12px; padding:8px;">Normal</button>
+                    <button class="btn" id="btn-text-besar" onclick="setUkuranTeks('besar')" style="flex:1; font-size:12px; padding:8px; background:#6c757d;">Besar</button>
+                    <button class="btn" id="btn-text-sangat-besar" onclick="setUkuranTeks('sangat-besar')" style="flex:1; font-size:12px; padding:8px; background:#6c757d;">Sangat Besar</button>
                 </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-light); border-radius: 8px; margin-bottom: 10px;">
@@ -566,19 +546,13 @@
                     <span style="position: absolute; content: ''; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
                 </label>
             </div>
-            <div style="padding: 12px; background: var(--bg-light); border-radius: 8px;">
-                <strong style="display:block; margin-bottom:8px;"><i class="fa-solid fa-language"></i> Bahasa</strong>
-                <div style="display: flex; gap: 8px;">
-                    <button class="btn" id="btn-lang-id" style="flex:1; font-size:12px; padding:8px;" onclick="setBahasa('id')">Bahasa Indonesia</button>
-                    <button class="btn" id="btn-lang-en" style="flex:1; font-size:12px; padding:8px; background:#6c757d;" onclick="setBahasa('en')">English</button>
-                </div>
-            </div>
+            <!-- FITUR BAHASA TELAH DIHAPUS SESUAI PERMINTAAN -->
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
-            <button class="btn" style="background: var(--primary-blue); padding: 15px;" onclick="tampilkanBantuan()"><i class="fa-solid fa-circle-question"></i> Bantuan / Tutorial</button>
-            <button class="btn" style="background: #ffc107; color: #000; padding: 15px;" onclick="resetSimulasi()"><i class="fa-solid fa-rotate-right"></i> Reset Simulasi</button>
+            <button class="btn" onclick="tampilkanBantuan()" style="background: var(--primary-blue); padding: 15px;"><i class="fa-solid fa-circle-question"></i> Bantuan / Tutorial</button>
+            <button class="btn" onclick="resetSimulasi()" style="background: #ffc107; color: #000; padding: 15px;"><i class="fa-solid fa-rotate-right"></i> Reset Simulasi</button>
         </div>
-        <button class="btn btn-green" style="width: 100%; padding: 12px;" onclick="showScene('beranda')"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button>
+        <button class="btn btn-green" onclick="showScene('beranda')" style="width: 100%; padding: 12px;"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button>
     </div>
 </div>
 
@@ -599,7 +573,7 @@
                 <p id="modalData" style="font-size: 14px; line-height: 1.8;">• Massa jenis benda: 0,75 kg/L<br>• Massa jenis fluida: 1,00 kg/L<br>• Gaya apung (Fa): 2,94 N<br>• Gaya berat (W): 2,94 N</p>
             </div>
         </div>
-        <button class="btn btn-green" style="width: 100%; margin-top: 20px;" onclick="tutupMengapa()">✓ Mengerti, Tutup</button>
+        <button class="btn btn-green" onclick="tutupMengapa()" style="width: 100%; margin-top: 20px;">✓ Mengerti, Tutup</button>
     </div>
 </div>
 
@@ -613,7 +587,7 @@
         <div class="bantuan-step"><div class="step-number">3</div><div class="step-text"><strong>Amati & Analisis:</strong> Lihat vektor gaya Fa dan W. Klik tombol <strong>"💡 Mengapa?"</strong> untuk penjelasan.</div></div>
         <div class="bantuan-step"><div class="step-number">4</div><div class="step-text"><strong>Kumpulkan Data:</strong> Klik <strong>"+ Tambah ke Tabel Data"</strong>. Data akan masuk ke menu Grafik.</div></div>
         <div class="bantuan-step"><div class="step-number">5</div><div class="step-text"><strong>Tantangan & Evaluasi:</strong> Selesaikan Boss Level, lalu kerjakan Evaluasi untuk melihat skor.</div></div>
-        <button class="btn btn-green" style="width: 100%; margin-top: 20px;" onclick="tutupBantuan()">✓ Mengerti, Mulai Eksperimen</button>
+        <button class="btn btn-green" onclick="tutupBantuan()" style="width: 100%; margin-top: 20px;">✓ Mengerti, Mulai Eksperimen</button>
     </div>
 </div>
 

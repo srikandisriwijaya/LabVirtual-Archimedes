@@ -1,5 +1,5 @@
 /* ========================================
-   SCRIPT.JS - LAB VIRTUAL HUKUM ARCHIMEDES (FINAL FIX)
+   SCRIPT.JS - LAB VIRTUAL HUKUM ARCHIMEDES (CLEAN VERSION)
    PENYUSUN: Neysya, Rania, Murnia - UNSRI
    PRINSIP: Edukatif-Profesional (Storyboard Poin 41)
    ======================================== */
@@ -152,6 +152,7 @@ function tutupMengapa() {
 window.addEventListener('click', function(event) { 
     if (event.target.id === 'modalMengapa') tutupMengapa(); 
 });
+
 // ==================== LOGIKA FISIKA REAL-TIME ====================
 function getRhoBenda() { 
     const m = parseFloat(document.getElementById('sliderMassa').value);
@@ -614,16 +615,6 @@ function toggleDarkMode() {
     playSFX('click');
 }
 
-function setBahasa(bahasa) {
-    localStorage.setItem('bahasa', bahasa);
-    const btnId = document.getElementById('btn-lang-id');
-    const btnEn = document.getElementById('btn-lang-en');
-    if (btnId) btnId.style.background = bahasa === 'id' ? 'var(--primary-green)' : '#6c757d';
-    if (btnEn) btnEn.style.background = bahasa === 'en' ? 'var(--primary-green)' : '#6c757d';
-    tampilkanNotifikasi(bahasa === 'id' ? '🇮 Bahasa diubah ke Indonesia' : '🇬🇧 Language changed to English');
-    playSFX('click');
-}
-
 function tampilkanBantuan() { 
     document.getElementById('modalBantuan').style.display = 'flex'; 
     playSFX('click');
@@ -657,6 +648,11 @@ function resetSimulasi() {
     hitungMassaJenis();
     tampilkanNotifikasi('↻ Simulasi berhasil direset ke kondisi awal.');
     playSFX('click');
+}
+
+function updateVisualOptions() {
+    simState.showVector = document.getElementById('optShowVector').checked;
+    simState.showNumeric = document.getElementById('optShowNumeric').checked;
 }
 
 // ==========================================================
@@ -751,26 +747,23 @@ window.addEventListener('load', function() {
         if (toggle) toggle.checked = true;
     
     // Load data identitas dari localStorage saat halaman dimuat
-const savedNama = localStorage.getItem('lab_nama');
-const savedNim = localStorage.getItem('lab_nim');
-const savedKelas = localStorage.getItem('lab_kelas');
+    const savedNama = localStorage.getItem('lab_nama');
+    const savedNim = localStorage.getItem('lab_nim');
+    const savedKelas = localStorage.getItem('lab_kelas');
 
-if(savedNama) document.getElementById('inputNama').value = savedNama;
-if(savedNim) document.getElementById('inputNim').value = savedNim;
-if(savedKelas) document.getElementById('inputKelas').value = savedKelas;
+    if(savedNama) document.getElementById('inputNama').value = savedNama;
+    if(savedNim) document.getElementById('inputNim').value = savedNim;
+    if(savedKelas) document.getElementById('inputKelas').value = savedKelas;
 
-// Simpan otomatis saat user mengetik
-document.getElementById('inputNama').addEventListener('input', (e) => localStorage.setItem('lab_nama', e.target.value));
-document.getElementById('inputNim').addEventListener('input', (e) => localStorage.setItem('lab_nim', e.target.value));
-document.getElementById('inputKelas').addEventListener('input', (e) => localStorage.setItem('lab_kelas', e.target.value));
+    // Simpan otomatis saat user mengetik
+    document.getElementById('inputNama').addEventListener('input', (e) => localStorage.setItem('lab_nama', e.target.value));
+    document.getElementById('inputNim').addEventListener('input', (e) => localStorage.setItem('lab_nim', e.target.value));
+    document.getElementById('inputKelas').addEventListener('input', (e) => localStorage.setItem('lab_kelas', e.target.value));
     }
-
-    const bahasa = localStorage.getItem('bahasa') || 'id';
-    setBahasa(bahasa);
 
     pilihBenda('custom');
 
-    console.log("✅ Lab Virtual Hukum Archimedes (Final Fix) berhasil dimuat!");
+    console.log("✅ Lab Virtual Hukum Archimedes (Clean Version) berhasil dimuat!");
     console.log("Penyusun: Neysya, Rania, Murnia - UNSRI");
 });
 
@@ -786,7 +779,9 @@ let simState = {
     massa: 0.30, volume: 0.40, rhoFluida: 1.00,
     yBenda: 200, targetY: 200, 
     jenisBenda: 'custom', 
-    waktu: 0
+    waktu: 0,
+    showVector: true,     // <-- TAMBAHKAN INI
+    showNumeric: true     // <-- TAMBAHKAN INI
 };
 
 // KONSTANTA VISUAL KHUSUS CANVAS 600x450
@@ -922,40 +917,45 @@ function renderSimulasi() {
     const offsetAtas = tinggiBendaPx/2 + 10;
     const offsetBawah = tinggiBendaPx/2 + 10;
 
-    // Panah Fa HIJAU
-    ctx.strokeStyle = '#2E7D32'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(xPos, simState.yBenda - offsetAtas);
-    ctx.lineTo(xPos, simState.yBenda - offsetAtas - PANAH_FIXED); 
-    ctx.stroke();
-    
-    ctx.fillStyle = '#2E7D32';
-    ctx.beginPath();
-    ctx.moveTo(xPos, simState.yBenda - offsetAtas - PANAH_FIXED - 8);
-    ctx.lineTo(xPos - 6, simState.yBenda - offsetAtas - PANAH_FIXED + 4);
-    ctx.lineTo(xPos + 6, simState.yBenda - offsetAtas - PANAH_FIXED + 4);
-    ctx.fill();
-    
-    ctx.fillStyle = '#2E7D32'; ctx.font = 'bold 13px Inter';
-    ctx.fillText(`Fa = ${Fa.toFixed(1)} N`, xPos + 40, simState.yBenda - offsetAtas - (PANAH_FIXED/2));
+    // Gambar Panah HANYA JIKA showVector AKTIF (TANPA ANGKA)
+    if (simState.showVector) {
+        // Panah Fa Hijau
+        ctx.strokeStyle = '#2E7D32'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(xPos, simState.yBenda - offsetAtas);
+        ctx.lineTo(xPos, simState.yBenda - offsetAtas - PANAH_FIXED); 
+        ctx.stroke();
+        
+        ctx.fillStyle = '#2E7D32';
+        ctx.beginPath();
+        ctx.moveTo(xPos, simState.yBenda - offsetAtas - PANAH_FIXED - 8);
+        ctx.lineTo(xPos - 6, simState.yBenda - offsetAtas - PANAH_FIXED + 4);
+        ctx.lineTo(xPos + 6, simState.yBenda - offsetAtas - PANAH_FIXED + 4);
+        ctx.fill();
 
-    // Panah W MERAH
-    ctx.strokeStyle = '#D32F2F';
-    ctx.beginPath();
-    ctx.moveTo(xPos, simState.yBenda + offsetBawah);
-    ctx.lineTo(xPos, simState.yBenda + offsetBawah + PANAH_FIXED); 
-    ctx.stroke();
-    
-    ctx.fillStyle = '#D32F2F';
-    ctx.beginPath();
-    ctx.moveTo(xPos, simState.yBenda + offsetBawah + PANAH_FIXED + 8);
-    ctx.lineTo(xPos - 6, simState.yBenda + offsetBawah + PANAH_FIXED - 4);
-    ctx.lineTo(xPos + 6, simState.yBenda + offsetBawah + PANAH_FIXED - 4);
-    ctx.fill();
-    
-    ctx.fillStyle = '#D32F2F';
-    ctx.fillText(`W = ${W.toFixed(1)} N`, xPos + 40, simState.yBenda + offsetBawah + (PANAH_FIXED/2));
+        // Panah W Merah
+        ctx.strokeStyle = '#D32F2F';
+        ctx.beginPath();
+        ctx.moveTo(xPos, simState.yBenda + offsetBawah);
+        ctx.lineTo(xPos, simState.yBenda + offsetBawah + PANAH_FIXED); 
+        ctx.stroke();
+        
+        ctx.fillStyle = '#D32F2F';
+        ctx.beginPath();
+        ctx.moveTo(xPos, simState.yBenda + offsetBawah + PANAH_FIXED + 8);
+        ctx.lineTo(xPos - 6, simState.yBenda + offsetBawah + PANAH_FIXED - 4);
+        ctx.lineTo(xPos + 6, simState.yBenda + offsetBawah + PANAH_FIXED - 4);
+        ctx.fill();
+    }
 
+    // Gambar Angka HANYA JIKA showNumeric AKTIF (TANPA PANAH)
+    if (simState.showNumeric) {
+        ctx.fillStyle = '#2E7D32'; ctx.font = 'bold 13px Inter';
+        ctx.fillText(`Fa = ${Fa.toFixed(1)} N`, xPos + 40, simState.yBenda - offsetAtas - (PANAH_FIXED/2));
+        
+        ctx.fillStyle = '#D32F2F';
+        ctx.fillText(`W = ${W.toFixed(1)} N`, xPos + 40, simState.yBenda + offsetBawah + (PANAH_FIXED/2));
+    }
     requestAnimationFrame(renderSimulasi);
 }
 
@@ -1007,6 +1007,7 @@ function exportCSV() {
     tampilkanNotifikasi('✅ Data berhasil diekspor ke CSV!');
     playSFX('success');
 }
+
 async function exportPDF() {
     // Validasi Data
     if (dataEksperimen.length === 0) {

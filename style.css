@@ -1,5 +1,5 @@
 /* ========================================
-   STYLE.CSS - LAB VIRTUAL HUKUM ARCHIMEDES (FINAL)
+   STYLE.CSS - LAB VIRTUAL HUKUM ARCHIMEDES (FINAL CLEAN)
    PENYUSUN: Neysya, Rania, Murnia - UNSRI
    PRINSIP: Edukatif-Profesional (Storyboard Poin 41)
    ======================================== */
@@ -325,6 +325,16 @@ select {
     transition: all 0.3s ease;
 }
 select:hover, select:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.1); outline: none; }
+select option {
+    background-color: var(--panel-white);
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    padding: 8px;
+}
+body.dark-mode select option {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
 
 table {
     width: 100%;
@@ -524,6 +534,7 @@ h2:hover::after { width: 100%; }
     color: white; 
     transform: translateY(-2px); 
 }
+
 /* ========================================
    10. ANIMASI TRANSISI HALUS (STORYBOARD POIN 37)
    ======================================== */
@@ -561,4 +572,13 @@ table tbody tr {
 .opsi-label {
     font-size: 15px !important;
     padding: 12px 15px !important;
+}
+
+/* ========================================
+   12. PENYEMBUNYIAN FITUR BAHASA
+   ======================================== */
+/* Sembunyikan tombol bahasa di pengaturan agar tidak muncul sama sekali */
+#btn-lang-id, 
+#btn-lang-en {
+    display: none !important;
 }
