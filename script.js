@@ -14,6 +14,11 @@ let statusTantangan = {
     3: { selesai: false, poin: 0, petunjukTerbuka: 0 }
 };
 
+let prediksiSiswa = {
+    kondisi: '',      // Akan berisi string gabungan misal: "Terapung, Melayang"
+    sudahDisimpan: false
+};
+
 const PRESET_BENDA = {
     kayu: { massa: 0.60, volume: 1.00, rho: 0.60 },
     aluminium: { massa: 2.70, volume: 1.00, rho: 2.70 },
@@ -67,6 +72,32 @@ function tampilkanNotifikasi(pesan) {
         notif.style.animation = 'fadeOut 0.3s ease'; 
         setTimeout(() => notif.remove(), 300); 
     }, 3000);
+}
+
+
+// KODE BARU (TEMPEL DI SINI)
+function simpanPrediksi() {
+    const predTerapung = document.getElementById('predTerapung').checked;
+    const predMelayang = document.getElementById('predMelayang').checked;
+    const predTenggelam = document.getElementById('predTenggelam').checked;
+    
+    if (!predTerapung && !predMelayang && !predTenggelam) {
+        tampilkanNotifikasi('⚠️ Harap centang minimal satu kondisi prediksi!');
+        playSFX('error');
+        return;
+    }
+    
+    const prediksiList = [];
+    if (predTerapung) prediksiList.push('Terapung');
+    if (predMelayang) prediksiList.push('Melayang');
+    if (predTenggelam) prediksiList.push('Tenggelam');
+    
+    prediksiSiswa.kondisi = prediksiList.join(', ');
+    prediksiSiswa.sudahDisimpan = true;
+    
+    document.getElementById('modalPrediksi').style.display = 'none';
+    tampilkanNotifikasi('✅ Prediksi tersimpan! Silakan lakukan observasi.');
+    playSFX('success');
 }
 
 // Fungsi khusus untuk menutup Opening Screen
@@ -192,6 +223,16 @@ function hitungMassaJenis() {
     
     updateStatusBox(rhoBenda, rhoFluida, Fa, W);
     updateVektorGaya(Fa, W);
+}
+
+function updateKonteksPrediksi() {
+    const rhoBenda = getRhoBenda();
+    const rhoFluida = getRhoFluida();
+    const elRhoBenda = document.getElementById('predRhoBenda');
+    const elRhoFluida = document.getElementById('predRhoFluida');
+    
+    if(elRhoBenda) elRhoBenda.textContent = rhoBenda.toFixed(2).replace('.', ',');
+    if(elRhoFluida) elRhoFluida.textContent = rhoFluida.toFixed(2).replace('.', ',');
 }
 
 function updateStatusBox(rhoBenda, rhoFluida, Fa, W) {
@@ -326,15 +367,36 @@ function tambahKeTabel() {
     else if (Math.abs(rhoBenda - rhoFluida) < 0.05) { kondisi = 'Melayang'; warnaKondisi = 'var(--status-melayang)'; }
     else { kondisi = 'Tenggelam'; warnaKondisi = 'var(--status-tenggelam)'; }
     
+// KODE BARU (GANTI BAGIAN dataEksperimen.push LAMA DENGAN INI)
+    // LOGIKA PERBANDINGAN MULTI-PREDIKSI VS HASIL
+    let kesesuaian = '-';
+    let warnaKesesuaian = '#999';
+    
+    if (prediksiSiswa.sudahDisimpan && prediksiSiswa.kondisi) {
+        const daftarPrediksi = prediksiSiswa.kondisi.split(', ').map(s => s.trim().toLowerCase());
+        const hasilNormal = kondisi.toLowerCase().trim();
+        
+        if (daftarPrediksi.includes(hasilNormal)) {
+            kesesuaian = '✅ Sesuai';
+            warnaKesesuaian = 'var(--status-terapung)';
+        } else {
+            kesesuaian = '❌ Belum Sesuai';
+            warnaKesesuaian = 'var(--status-tenggelam)';
+        }
+    }
+
     dataEksperimen.push({ 
         id: Date.now(), 
         volumeTercelup: vTerdesak.toFixed(2), 
         fa: Fa.toFixed(2), 
         w: W.toFixed(2), 
         kondisi, 
-        warnaKondisi 
+        warnaKondisi,
+        prediksi: prediksiSiswa.kondisi || '-',
+        kesesuaian,
+        warnaKesesuaian
     });
-    
+
     renderTabel();
     updateGrafik();
     tampilkanNotifikasi('✅ Data berhasil ditambahkan ke tabel!');
@@ -354,14 +416,16 @@ function renderTabel() {
     
     dataEksperimen.forEach((data, index) => {
         const row = document.createElement('tr');
-        row.innerHTML = `
-            <td>${index + 1}</td>
-            <td>${data.volumeTercelup.replace('.', ',')} L</td>
-            <td>${data.fa.replace('.', ',')} N</td>
-            <td>${data.w.replace('.', ',')} N</td>
-            <td style="color: ${data.warnaKondisi}; font-weight: bold;">${data.kondisi}</td>
-            <td><button onclick="hapusData(${data.id})" style="background: var(--status-tenggelam); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;">🗑</button></td>
-        `;
+// KODE BARU (GANTI ISI row.innerHTML LAMA)
+    row.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${data.volumeTercelup.replace('.', ',')} L</td>
+        <td>${data.fa.replace('.', ',')} N</td>
+        <td>${data.w.replace('.', ',')} N</td>
+        <td style="color: ${data.warnaKondisi}; font-weight: bold;">${data.kondisi}</td>
+        <td style="font-size: 12px; color: ${data.warnaKesesuaian}; font-weight: bold;">${data.kesesuaian}</td>
+        <td><button onclick="hapusData(${data.id})" style="background: var(--status-tenggelam); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;">🗑</button></td>
+    `;
         tbody.appendChild(row);
     });
 }
@@ -632,6 +696,13 @@ function resetSimulasi() {
     document.getElementById('sliderVolume').value = 0.40;
     document.getElementById('pilihanFluida').value = "1.00";
     currentPreset = 'custom';
+    
+   // Reset state prediksi
+    prediksiSiswa = { kondisi: '', sudahDisimpan: false };
+    document.getElementById('predTerapung').checked = false;
+    document.getElementById('predMelayang').checked = false;
+    document.getElementById('predTenggelam').checked = false;
+    document.getElementById('modalPrediksi').style.display = 'flex';
     
     document.querySelectorAll('#panelBenda .btn').forEach(btn => {
         btn.style.background = '#eee';
@@ -1061,24 +1132,25 @@ async function exportPDF() {
         doc.setTextColor(0);
         doc.text("DATA HASIL EKSPERIMEN", 20, 80);
 
-        const tableData = dataEksperimen.map((d, i) => [
-            i + 1, 
-            d.volumeTercelup + ' L', 
-            d.fa + ' N', 
-            d.w + ' N', 
-            d.kondisi
-        ]);
+// KODE BARU (GANTI DEFINISI tableData LAMA)
+    const tableData = dataEksperimen.map((d, i) => [
+        i + 1, 
+        d.prediksi,           
+        d.kondisi,            
+        d.kesesuaian          
+    ]);
 
-        doc.autoTable({
-            head: [['No', 'Vterdesak', 'Fa', 'W', 'Kondisi']],
-            body: tableData,
-            startY: 85,
-            theme: 'grid',
-            headStyles: { fillColor: [31, 107, 58], textColor: 255, fontStyle: 'bold' },
-            styles: { fontSize: 9, cellPadding: 4, halign: 'center' },
-            alternateRowStyles: { fillColor: [234, 244, 255] },
-            margin: { left: 20, right: 20 }
-        });
+    doc.autoTable({
+        head: [['No', 'Prediksi Siswa', 'Hasil Observasi', 'Kecocokan']],
+        body: tableData,
+        startY: 85,
+        theme: 'grid',
+        headStyles: { fillColor: [31, 107, 58], textColor: 255, fontStyle: 'bold' },
+        styles: { fontSize: 8, cellPadding: 3, halign: 'center' },
+        alternateRowStyles: { fillColor: [234, 244, 255] },
+        margin: { left: 20, right: 20 }
+    });
+
 
         let currentY = doc.lastAutoTable.finalY + 15;
 

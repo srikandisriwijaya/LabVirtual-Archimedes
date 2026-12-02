@@ -366,16 +366,20 @@
         <!-- Tabel -->
         <div style="overflow-x: auto;">
             <table id="tabelData">
-                <thead>
-                    <tr>
-                        <th style="width: 50px;">No</th>
-                        <th>Volume Tercelup (L)</th>
-                        <th>Gaya Apung Fa (N)</th>
-                        <th>Gaya Berat W (N)</th>
-                        <th>Kondisi</th>
-                        <th style="width: 80px;">Aksi</th>
-                    </tr>
-                </thead>
+
+<thead>
+    <tr>
+        <th style="width: 40px;">No</th>
+        <th>Vterdesak (L)</th>
+        <th>Fa (N)</th>
+        <th>W (N)</th>
+        <th>Hasil</th>
+        <th>Prediksi vs Hasil</th>
+        <th style="width: 60px;">Aksi</th>
+    </tr>
+</thead>
+
+
                 <tbody id="tabelBody"></tbody>
             </table>
         </div>
@@ -590,6 +594,54 @@
         <button class="btn btn-green" onclick="tutupBantuan()" style="width: 100%; margin-top: 20px;">✓ Mengerti, Mulai Eksperimen</button>
     </div>
 </div>
+
+<!-- KODE BARU (TEMPEL PENGGANTINYA DI SINI) -->
+<!-- GANTI SELURUH DIV #modalPrediksi DI index.html -->
+<div id="modalPrediksi" class="modal-overlay" style="display: flex; z-index: 9999;">
+    <div class="modal-content" style="max-width: 500px; border-left: 6px solid var(--primary-blue);">
+        <h2 style="color: var(--primary-blue); margin-bottom: 15px; font-size: 22px;">
+            <i class="fa-solid fa-lightbulb"></i> Tahap P: Prediksimu
+        </h2>
+        
+        <!-- STIMULUS FENOMENA NYATA (BARU) -->
+        <div style="background: #fff8e1; padding: 20px; border-radius: 12px; border-left: 5px solid #ffc107; margin-bottom: 25px;">
+            <p style="font-size: 14px; color: #5d4037; line-height: 1.7; margin: 0 0 15px 0;">
+                <strong>🤔 Fenomena Nyata:</strong><br>
+                Dalam kehidupan sehari-hari, kapal raksasa yang terbuat dari besi mampu mengapung di laut, namun sepotong paku besi kecil justru tenggelam. Mengapa hal ini bisa terjadi padahal keduanya sama-sama terbuat dari material yang identik?
+            </p>
+            <p style="font-size: 14px; color: #5d4037; line-height: 1.7; margin: 0 0 15px 0;">
+                <strong>💡 Konsep Kunci:</strong><br>
+                Jawabannya terletak pada <strong>Massa Jenis ($\rho$)</strong>. Benda akan terapung jika massa jenisnya lebih kecil daripada fluida, melayang jika sama, dan tenggelam jika lebih besar. Bentuk benda memengaruhi volume total, yang pada akhirnya menentukan massa jenis rata-ratanya.
+            </p>
+ <p style="font-size: 14px; color: #5d4037; line-height: 1.7; margin: 0 0 15px 0;">
+        <strong>🎯 Tantangan Prediksimu:</strong><br>
+        Berdasarkan perbandingan nilai <strong>ρ<sub>benda</sub></strong> dan <strong>ρ<sub>fluida</sub></strong> saat ini, kondisi manakah yang akan terjadi pada benda ini?
+    </p>
+</div>
+
+<div style="margin-bottom: 25px; display: flex; flex-direction: column; gap: 12px;">
+    <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--bg-light); border-radius: 8px; cursor: pointer;">
+        <input type="checkbox" id="predTerapung" value="Terapung" style="width: 18px; height: 18px; accent-color: var(--status-terapung);">
+        <span style="font-weight: 600; color: var(--status-terapung);">TERAPUNG (ρ<sub>benda</sub> &lt; ρ<sub>fluida</sub>)</span>
+    </label>
+    
+    <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--bg-light); border-radius: 8px; cursor: pointer;">
+        <input type="checkbox" id="predMelayang" value="Melayang" style="width: 18px; height: 18px; accent-color: var(--status-melayang);">
+        <span style="font-weight: 600; color: var(--status-melayang);">MELAYANG (ρ<sub>benda</sub> = ρ<sub>fluida</sub>)</span>
+    </label>
+    
+    <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--bg-light); border-radius: 8px; cursor: pointer;">
+        <input type="checkbox" id="predTenggelam" value="Tenggelam" style="width: 18px; height: 18px; accent-color: var(--status-tenggelam);">
+        <span style="font-weight: 600; color: var(--status-tenggelam);">TENGGELAM (ρ<sub>benda</sub> &gt; ρ<sub>fluida</sub>)</span>
+    </label>
+</div>
+        
+        <button onclick="simpanPrediksi()" class="btn btn-green" style="width: 100%; padding: 14px; font-size: 16px;">
+            <i class="fa-solid fa-save"></i> Simpan & Mulai Eksperimen
+        </button>
+    </div>
+</div>
+
 
 <script src="script.js"></script>
 <script src="audio.js"></script>
